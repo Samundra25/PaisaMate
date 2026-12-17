@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom properties */
+:root {
+  --radius: 0.5rem;
+}
+
+/* Custom color overrides */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium
+           transition-colors focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50
+           disabled:pointer-events-none bg-primary text-primary-foreground;
+  }
+  .btn-primary:hover {
+    @apply bg-primary-foreground/90;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium
+           transition-colors focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-ring focus-visible:ring-offset-2 bg-secondary
+           text-secondary-foreground hover:bg-secondary/80;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium
+           transition-colors focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-ring focus-visible:ring-offset-2 bg-transparent
+           text-primary hover:bg-primary/10;
+  }
+  .card {
+    @apply rounded-lg border border-border bg-card px-6 py-4 shadow-sm;
+  }
+  .card-lg {
+    @apply rounded-xl border border-border bg-card px-8 py-6 shadow-card;
+  }
+  .input-field {
+    @apply w-full rounded-md border border-border bg-background px-3 py-2
+           text-sm outline-none transition-colors placeholder:text-muted-foreground
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring
+           focus-visible:ring-offset-2;
+  }
+  .form-label {
+    @apply block text-sm font-medium mb-1.5 text-foreground;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+  .progress-bar {
+    @apply h-2 rounded-full bg-muted overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-300 ease-out;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}
